@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Coin Rush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-container">
+    <div class="loader-logo">COIN RUSH</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-text" id="loader-text">Loading assets...</div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+</div>
+
+<div id="game-wrapper">
+  <canvas id="game-canvas"></canvas>
+
+  <div id="ui-overlay">
+    <div id="hud">
+      <div id="hud-left">
+        <div class="hud-item">
+          <span class="hud-icon">&#9733;</span>
+          <span id="score-display">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-icon">&#9201;</span>
+          <span id="combo-display">x1</span>
+        </div>
+      </div>
+      <div id="hud-center">
+        <div id="fps-counter">60</div>
+      </div>
+      <div id="hud-right">
+        <button class="hud-btn" id="pause-btn" aria-label="Pause">&#9641;&#9641;</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-menu" class="screen">
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-subtitle">ARCADE</div>
+        <h1 class="game-logo">COIN RUSH</h1>
+        <div class="logo-line"></div>
+      </div>
+      <div class="menu-btns">
+        <button class="menu-btn primary-btn" id="play-btn">PLAY</button>
+        <div class="diff-selector">
+          <button class="diff-btn active" data-diff="easy">Easy</button>
+          <button class="diff-btn" data-diff="medium">Medium</button>
+          <button class="diff-btn" data-diff="hard">Hard</button>
+        </div>
+        <div class="menu-row">
+          <button class="menu-btn icon-btn" id="sound-btn" aria-label="Toggle Sound">&#128266;</button>
+          <button class="menu-btn icon-btn" id="fullscreen-btn" aria-label="Fullscreen">&#9974;</button>
+        </div>
+        <button class="menu-btn secondary-btn" id="instructions-btn">HOW TO PLAY</button>
+      </div>
+      <div class="high-score-wrap">
+        <span class="hs-label">HIGH SCORE</span>
+        <span class="hs-value" id="high-score-display">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructions-screen" class="screen hidden">
+    <div class="screen-panel">
+      <h2 class="screen-title">HOW TO PLAY</h2>
+      <div class="instructions-content">
+        <div class="instr-item"><span class="instr-icon">&#9733;</span> Catch coins to earn points</div>
+        <div class="instr-item"><span class="instr-icon">&#128163;</span> Avoid bombs or lose a life</div>
+        <div class="instr-item"><span class="instr-icon">&#9889;</span> Collect combo for bonus score</div>
+        <div class="instr-item"><span class="instr-icon">&#9000;</span> Arrow keys or A/D to move</div>
+        <div class="instr-item"><span class="instr-icon">&#128241;</span> Touch left/right side of screen</div>
+      </div>
+      <button class="menu-btn primary-btn back-btn" id="instructions-back-btn">BACK</button>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="screen hidden">
+    <div class="screen-panel">
+      <h2 class="screen-title">PAUSED</h2>
+      <button class="menu-btn primary-btn" id="resume-btn">RESUME</button>
+      <button class="menu-btn secondary-btn" id="quit-btn">QUIT</button>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="screen hidden">
+    <div class="screen-panel">
+      <h2 class="screen-title gameover-title">GAME OVER</h2>
+      <div class="go-stats">
+        <div class="go-stat"><span class="go-label">Score</span><span id="go-score" class="go-value">0</span></div>
+        <div class="go-stat"><span class="go-label">Coins</span><span id="go-coins" class="go-value">0</span></div>
+        <div class="go-stat"><span class="go-label">Combo</span><span id="go-combo" class="go-value">x1</span></div>
+      </div>
+      <div id="new-highscore" class="hidden">NEW HIGH SCORE!</div>
+      <div id="achievement-unlock" class="hidden"></div>
+      <button class="menu-btn primary-btn" id="restart-btn">PLAY AGAIN</button>
+      <button class="menu-btn secondary-btn" id="menu-btn">MENU</button>
+    </div>
+  </div>
+
+  <div id="daily-reward-screen" class="screen hidden">
+    <div class="screen-panel">
+      <h2 class="screen-title">DAILY REWARD</h2>
+      <div id="daily-content"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
